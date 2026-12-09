@@ -1,69 +1,127 @@
+<div align="center">
+
 # MauY-song
 
-Lecteur audio Windows dans l'esprit de foobar2000.
+**Un lecteur audio Windows dans l'esprit de foobar2000, en plus simple à prendre en main.**
+100 % gratuit · sans compte · sans publicité · son intact
 
-**English:** a foobar2000-style audio player for Windows (C# / WPF, libmpv): bit-perfect exclusive output, gapless playback, library, smart lists, tag editor, converter, lyrics, mini player. The interface is available in English (Settings → Langue / Language). To build it, see [Développer / Building](#développer--building).
+*by MauY*
 
-## Télécharger / Download
+</div>
 
-Prendre le zip dans les [Releases](https://github.com/MauY-w/MauY-song/releases/latest), le décompresser, puis lancer `MauY-song.exe`. Windows 64 bits et le [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) sont nécessaires. L'exécutable n'est pas signé : Windows peut afficher un avertissement au premier lancement.
+![Accueil](images/accueil.png)
 
-Download the zip from [Releases](https://github.com/MauY-w/MauY-song/releases/latest), extract it and run `MauY-song.exe` (64-bit Windows, .NET 10 Desktop Runtime required; the executable is unsigned).
+## Ce que fait l'application
 
-## Utiliser
+MauY-song lit toute ta musique locale (FLAC, MP3, WAV, AAC, Opus, DSD…) et l'envoie à ta carte son sans y toucher : sortie WASAPI **exclusive**, lecture **sans coupure** entre les titres, rééchantillonneur SoX quand il est inévitable. Autour, une bibliothèque rapide, des listes qui se remplissent toutes seules, l'édition des tags, un convertisseur, des paroles synchronisées et un mini-lecteur.
 
-- **Ajouter sa musique** : bouton « + Dossier », ou glisser des dossiers/fichiers dans la fenêtre.
-- **Lire** : double-clic sur un titre. Clic droit : lire ensuite, file d'attente, playlists.
-- **Playlists** : onglet « + » ; clic droit sur un onglet pour renommer ou supprimer ; glisser les titres pour réordonner ; Suppr pour retirer.
-- **Arrêter après le titre** : clic droit sur le bouton ■.
-- **Recherche** : des mots, ou `artiste:daft annee:>=2000 note:>3 format:flac`, avec des guillemets pour une expression.
-- **Filtres** : bouton « Filtres » (genre → artiste → album).
-- **Listes automatiques** : onglet « + » → à partir de la recherche, ★ Favoris, Jamais écoutés. Elles se remplissent seules.
-- **Étoiles et nombre d'écoutes** : gardés par le lecteur, pas écrits dans les fichiers.
-- **Tags** : clic droit → Propriétés. Le fichier n'est modifié qu'avec « Enregistrer ».
-- **Convertir** : clic droit → Convertir (FLAC, WAV, MP3, Opus, AAC). Aucun fichier existant n'est écrasé.
-- **Égaliseur 10 bandes et crossfeed** : bouton égaliseur, coupés par défaut (activés, plus de « Son intact »).
-- **Plein écran et paroles** : F11 ou l'icône sur la pochette. Les paroles viennent d'un fichier `.lrc` du même nom, ou des tags. La recherche sur lrclib.net est à cocher soi-même. Clic sur une ligne : aller à cet endroit.
-- **Mini-lecteur** : Ctrl+M ou l'icône sur la pochette. Il reste au premier plan ; Échap pour revenir.
-- **Mon mix** : onglet « + » → 40 titres tirés selon les étoiles et les écoutes.
-- **Importer une liste** : onglet « + » → Importer. Accepte les fichiers de données Spotify (`Playlist1.json`, `YourLibrary.json`), un CSV avec les titres et artistes, un `.txt` « Artiste - Titre » par ligne, ou un `.m3u`. Seuls les titres que vous possédez entrent dans la playlist ; les manquants sont listés.
-- **Langue** : ⚙ → Langue / Language (français ou anglais), puis « Redémarrer ».
-- **Transparence** : ⚙ → Opacité de l'application, jusqu'à 30 %, pour voir à travers.
-- **Image de fond** : ⚙ → Choisir une image.
-- **Raccourcis** : Espace, ← →, Ctrl+F, Entrée, touches multimédia.
+Tout se passe sur ton ordinateur. Aucune donnée n'est envoyée nulle part, sauf si tu coches toi-même la recherche de paroles en ligne.
 
-## Qualité du son
+## Fonctionnalités
 
-- **Exclusif** : la sortie est réservée au lecteur et suit la fréquence du fichier.
-- **Partagé** : les autres sons du PC restent audibles.
-- **● Son intact** : exclusif, volume 100 %, ReplayGain coupé, aucun rééchantillonnage. Au survol, la raison quand il est éteint.
+### Qualité du son
+- **Exclusif** : la sortie est réservée au lecteur et suit la fréquence du fichier. **Partagé** : les autres sons du PC restent audibles.
+- Badge **● Son intact** : exclusif, volume à 100 %, ReplayGain coupé, aucun rééchantillonnage. Quand il est éteint, au survol, il donne la raison.
+- Lecture **gapless** : deux pistes s'enchaînent sans un échantillon en trop.
+- Si la sortie est refusée ou débranchée, le lecteur repasse en partagé tout seul et reprend là où il en était.
 
-### Pour la meilleure qualité
+Vérifié par des tests automatiques : en sortie fichier, un 16 ou 24 bits ressort **à l'identique**, et un rééchantillonnage reste sous -125 dB de défauts.
 
-1. Dans la liste des sorties, choisir la carte son elle-même (pas un câble virtuel ni Voicemeeter).
-2. Passer en **Exclusif**, volume à 100 %.
-3. Régler le volume d'écoute sur la carte son.
+### Bibliothèque
+- Ajoute un dossier ou glisse-le dans la fenêtre : la bibliothèque se met à jour toute seule. Fluide avec 10 000 titres.
+- **Recherche** par mots, ou par champ : `artiste:daft annee:>=2000 note:>3 format:flac`.
+- **Filtres** en cascade : genre, artiste, album.
+- **Étoiles** et **nombre d'écoutes**, gardés par le lecteur sans toucher à tes fichiers.
+- **Listes automatiques** qui se remplissent seules : Favoris, Jamais écoutés, ou n'importe quelle recherche.
+- **Playlists** classiques, file d'attente, « lire ensuite », ordre normal, répété ou aléatoire.
 
-Si la carte reste bloquée sur une fréquence (par exemple pendant qu'un mélangeur virtuel tourne), fermer le logiciel qui la tient.
+![Paroles](images/paroles.png)
 
-Vérifié par les tests : en sortie fichier, un 16 ou 24 bits ressort à l'identique et deux pistes s'enchaînent sans un échantillon en trop. Quand un rééchantillonnage est inévitable, il utilise SoX (défauts autour de -150 dB).
+### Paroles et plein écran
+- Paroles synchronisées depuis un fichier `.lrc` du même nom, ou depuis les tags. Un clic sur une ligne t'y emmène.
+- **Plein écran** (F11) : grande pochette, paroles qui défilent, fond animé aux couleurs de la pochette.
+- Recherche en ligne des paroles manquantes (lrclib.net) : **désactivée par défaut**, à cocher toi-même. Seuls le titre, l'artiste, l'album et la durée sont envoyés.
+
+### Outils
+| Outil | Ce qu'il fait |
+|---|---|
+| **Égaliseur** | 10 bandes avec préampli anti-saturation, plus un crossfeed pour le casque. Coupés par défaut. |
+| **Tags** | Clic droit → Propriétés. Le fichier n'est modifié que quand tu cliques sur « Enregistrer ». |
+| **Convertisseur** | FLAC, WAV, MP3, Opus ou AAC. Aucun fichier existant n'est écrasé. |
+| **Mon mix** | 40 titres tirés selon tes étoiles et tes écoutes, sans deux titres de suite du même artiste. |
+| **Import de listes** | Spotify (fichiers de données), CSV, texte « Artiste - Titre » ou M3U : le lecteur retrouve ce que tu possèdes et liste le reste. |
+
+![Égaliseur](images/egaliseur.png)
+
+### Au quotidien
+- **Mini-lecteur** (Ctrl+M) : une petite fenêtre toujours au premier plan.
+- **Transparence** réglable de 100 % à 30 % pour voir à travers l'application.
+- Image de fond au choix, interface en **français ou en anglais**, touches multimédia.
+
+![Mini-lecteur](images/mini.png)
+
+## Installation
+
+1. Va dans l'onglet **Releases** et télécharge `MauY-song-1.0-win-x64.zip`.
+2. Décompresse-le, puis double-clique sur `MauY-song.exe`.
+
+Il faut **Windows 64 bits** et le [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (gratuit, de Microsoft).
+
+> **Windows SmartScreen** : au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur ». C'est normal pour un programme non signé. Clique sur **Informations complémentaires**, puis **Exécuter quand même**.
+
+### Vérifier le fichier (facultatif)
+
+Compare l'empreinte SHA-256 du zip téléchargé avec celle-ci :
+
+```
+C4A1C839961175338BDCADF7EF79BE0D45E44E223B065238D273E7BABB0FD296
+```
+
+```powershell
+Get-FileHash "MauY-song-1.0-win-x64.zip" -Algorithm SHA256
+```
+
+## Pour la meilleure qualité
+
+1. Dans la liste des sorties, choisis la carte son elle-même (pas un câble virtuel ni un mélangeur).
+2. Passe en **Exclusif**, volume à 100 %.
+3. Règle le volume d'écoute sur la carte son.
+
+Si la carte reste bloquée sur une fréquence, ferme le logiciel qui la tient.
+
+## Confidentialité
+
+- Tout est calculé sur ton PC ; la bibliothèque et les réglages restent dans `%APPDATA%\MauY-song`.
+- Le lecteur ne modifie ni ne supprime jamais tes fichiers audio, sauf les tags, quand tu cliques sur « Enregistrer ».
+- Aucune télémétrie, aucun compte. La seule connexion possible est la recherche de paroles, si tu l'actives.
 
 ## Limites actuelles
 
 Pas d'ASIO, DSD converti en PCM, pas de fichiers CUE, pas de calcul du ReplayGain, pas de coverflow, d'analyseur de spectre ni de plugins.
 
-## Développer / Building
+## Compiler
 
-Il faut le SDK .NET 10 et Windows 64 bits. Avant de compiler, placer `libmpv-2.dll` dans un dossier `native` à la racine.
-Requires the .NET 10 SDK on 64-bit Windows. Before building, put `libmpv-2.dll` in a `native` folder at the root.
+Il faut le SDK .NET 10 et Windows 64 bits. Place `libmpv-2.dll` dans un dossier `native` à la racine (builds Windows de [shinchiro/mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake)), puis :
 
-    dotnet test tests/MauY.Tests
-    dotnet publish src/MauY.App -c Release -r win-x64 --self-contained false -o publish
-
-`native\libmpv-2.dll` (non versionnée) vient des builds Windows de mpv : [shinchiro/mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake). mpv a sa propre licence.
-
-Les données du lecteur sont dans `%APPDATA%\MauY-song`.
+```powershell
+dotnet test tests/MauY.Tests
+dotnet publish src/MauY.App -c Release -r win-x64 --self-contained false -o publish
+```
 
 ## Licence
 
-GPL, version 3 ou ultérieure : voir [LICENSE](LICENSE) et [THIRD-PARTY.md](THIRD-PARTY.md).
+GPL, version 3 ou ultérieure : voir [LICENSE](LICENSE) et [THIRD-PARTY.md](THIRD-PARTY.md). L'application s'appuie sur [mpv](https://mpv.io), [FFmpeg](https://ffmpeg.org) et [TagLib#](https://github.com/mono/taglib-sharp).
+
+## Contact
+
+GitHub : [MauY-w](https://github.com/MauY-w)
+
+---
+
+<div align="center"><sub>© MauY</sub></div>
+
+<div align="center">
+
+**English:** a foobar2000-style audio player for Windows with bit-perfect WASAPI exclusive output, gapless playback, smart lists, tag editor, converter, synced lyrics and a mini player. The interface is available in English (Settings → Langue / Language). Download the zip from Releases; .NET 10 Desktop Runtime required.
+
+</div>
