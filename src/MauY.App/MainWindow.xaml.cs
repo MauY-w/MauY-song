@@ -30,7 +30,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         L.Apply(this);
         this.vm = vm;
-        Transparency.Follow(this, vm);
+        Transparency.Follow(this, vm, () => vm.Opacity, nameof(MainViewModel.Opacity));
 
         OrderBox.ItemsSource = new[]
         {
@@ -89,6 +89,7 @@ public partial class MainWindow : Window
         SettingsButton.Click += (_, _) => new SettingsWindow(vm) { Owner = this }.ShowDialog();
         FullButton.Click += (_, _) => ShowFull();
         MiniButton.Click += (_, _) => ShowMini();
+        GitHubButton.Click += (_, _) => UpdateFlow.OpenProject();
         AddFolderButton.Click += async (_, _) => await PickFolder();
         WelcomeButton.Click += async (_, _) => await PickFolder();
 

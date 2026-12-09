@@ -10,6 +10,7 @@ public partial class App : Application
     Library? library;
     FolderWatcher? watcher;
     MainViewModel? vm;
+    DiscordPresence? presence;
 
     internal static bool RestartRequested;
 
@@ -35,8 +36,24 @@ public partial class App : Application
                 args.Handled = true;
             };
 
-            new MainWindow(vm).Show();
+            presence = new DiscordPresence { OnlineCovers = vm.DiscordCovers };
+            void ShowOnDiscord(bool restart)
+            {
+                var listening = vm.DiscordEnabled && !vm.IsPaused ? vm.Playing : null;
+                presence.Set(listening, restart ? 0 : vm.Position);
+            }
+            vm.PropertyChanged += (_, args) =>
+            {
+                if (args.PropertyName == "DiscordCovers") presence.OnlineCovers = vm.DiscordCovers;
+                else if (args.PropertyName is "Playing" or "DiscordEnabled") ShowOnDiscord(args.PropertyName == "Playing");
+                else if (args.PropertyName == "IsPaused") ShowOnDiscord(false);
+            };
+            vm.Seeked += () => ShowOnDiscord(false);
+
+            var main = new MainWindow(vm);
+            main.Show();
             _ = library.ScanAsync();
+            if (vm.AutoUpdate) _ = CheckForUpdate(main);
         }
         catch (Exception ex)
         {
@@ -45,10 +62,14 @@ public partial class App : Application
         }
     }
 
+    // Silencieux tant qu'il n'y a rien de nouveau : la boîte n'apparaît que pour proposer l'installation.
+    async Task CheckForUpdate(Window main) => await UpdateFlow.RunAsync(main, vm!);
+
     protected override void OnExit(ExitEventArgs e)
     {
         vm?.SaveState();
         watcher?.Dispose();
+        presence?.Dispose();
         engine?.Dispose();
         library?.Dispose();
         if (RestartRequested && Environment.ProcessPath is { } exe) System.Diagnostics.Process.Start(exe);

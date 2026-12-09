@@ -361,6 +361,52 @@ public sealed class MainViewModel : Observable
         set { settings = settings with { Opacity = Math.Clamp(value, 0.3, 1) }; Raise(); }
     }
 
+    // ---------- Discord et mises à jour ----------
+
+    public bool DiscordEnabled
+    {
+        get => settings.Discord;
+        set { Save(settings with { Discord = value }); Raise(); }
+    }
+
+    public bool DiscordCovers
+    {
+        get => settings.DiscordCovers;
+        set { Save(settings with { DiscordCovers = value }); Raise(); }
+    }
+
+    public bool AutoUpdate
+    {
+        get => settings.AutoUpdate;
+        set { Save(settings with { AutoUpdate = value }); Raise(); }
+    }
+
+    public Updater Updater { get; set; } = new();
+
+    /// <summary>La mise à jour disponible, ou null. Le premier lancement retient la version publiée comme point de départ.</summary>
+    public async Task<UpdateInfo?> CheckUpdateAsync()
+    {
+        if (await Updater.LatestAsync() is not { } latest) return null;
+        if (settings.InstalledBuild is null) { Save(settings with { InstalledBuild = latest.Build }); return null; }
+        return latest.Build == settings.InstalledBuild ? null : latest;
+    }
+
+    public void MarkInstalled(UpdateInfo update) => Save(settings with { InstalledBuild = update.Build });
+
+    /// <summary>Opacité du mini-lecteur, réglée à part.</summary>
+    public double MiniOpacity
+    {
+        get => Math.Clamp(settings.MiniOpacity, 0.3, 1);
+        set { settings = settings with { MiniOpacity = Math.Clamp(value, 0.3, 1) }; Raise(); }
+    }
+
+    /// <summary>Opacité du plein écran avec les paroles, réglée à part.</summary>
+    public double LyricsOpacity
+    {
+        get => Math.Clamp(settings.LyricsOpacity, 0.3, 1);
+        set { settings = settings with { LyricsOpacity = Math.Clamp(value, 0.3, 1) }; Raise(); }
+    }
+
     void Save(Settings s)
     {
         settings = s;
@@ -381,6 +427,18 @@ public sealed class MainViewModel : Observable
     public void Play(Track t)
     {
         var list = Visible;
+        var index = list.ToList().IndexOf(t);
+        if (index < 0) { list = [t]; index = 0; }
+        queue.Start(list, index);
+        LoadCurrent();
+    }
+
+    /// <summary>Recherche dans toute la bibliothèque, sans toucher à la liste affichée.</summary>
+    public IReadOnlyList<Track> Find(string text, int max) => library.Search(text).Take(max).ToList();
+
+    /// <summary>Joue ce titre, la file étant la liste donnée (par exemple les résultats d'une recherche).</summary>
+    public void PlayList(IReadOnlyList<Track> list, Track t)
+    {
         var index = list.ToList().IndexOf(t);
         if (index < 0) { list = [t]; index = 0; }
         queue.Start(list, index);
@@ -414,9 +472,13 @@ public sealed class MainViewModel : Observable
         else if (queue.Previous() is not null) LoadCurrent();
     }
 
+    public event Action? Seeked;
+
     public void Seek(double seconds)
     {
-        if (Playing is not null && !finished) engine.Seek(seconds);
+        if (Playing is null || finished) return;
+        engine.Seek(seconds);
+        Seeked?.Invoke();
     }
 
     public void Stop()

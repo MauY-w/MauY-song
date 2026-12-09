@@ -20,6 +20,16 @@ public class WindowTests
         timer.Stop();
     }
 
+    static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+            if (child is T match) yield return match;
+            foreach (var deeper in Descendants<T>(child)) yield return deeper;
+        }
+    }
+
     [System.Runtime.InteropServices.DllImport("user32.dll")]
     static extern bool GetLayeredWindowAttributes(nint window, out uint key, out byte alpha, out uint flags);
 
@@ -114,6 +124,57 @@ public class WindowTests
         Pump(300);
         Assert.True(mini.Topmost);
         Assert.False(window.IsVisible);
+
+        // Volume, barre de temps et recherche dans le mini-lecteur.
+        var sliders = Descendants<Slider>(mini).ToList();
+        Assert.Equal(2, sliders.Count);   // le temps et le volume
+        var volume = sliders.Single(s => s.Maximum == 100);
+        volume.Value = 37;
+        Pump();
+        Assert.Equal(37, vm.Volume);
+        vm.Volume = 80;
+        Pump();
+        Assert.Equal(80, volume.Value);
+        vm.Volume = 100;
+        var box = Descendants<TextBox>(mini).Single();
+        var hits = Descendants<ListBox>(mini).Single();
+        box.Text = "title:b";
+        Pump();
+        Assert.Single(hits.Items);
+        var found = vm.Find("title:b", 5);
+        vm.PlayList(found, found[0]);
+        Pump(300);
+        Assert.Equal(found[0].Path, vm.Playing!.Path); vm.Play(vm.Visible.Single(t => t.Path == a)); Pump(300);
+
+        // Le panneau de mise à jour : installe, puis se ferme ; une erreur reste affichée.
+        var worked = false;
+        var offer = new UpdateWindow(window, 48, () => { worked = true; return Task.FromResult<string?>(null); }) { Left = -3000, WindowStartupLocation = WindowStartupLocation.Manual, ShowActivated = false };
+        offer.Show();
+        var done = offer.InstallAsync();
+        while (!done.IsCompleted) Pump(50);
+        Assert.True(worked);
+        Assert.True(offer.Installed);
+        var broken = new UpdateWindow(window, 48, () => Task.FromResult<string?>("réseau coupé")) { Left = -3000, WindowStartupLocation = WindowStartupLocation.Manual, ShowActivated = false };
+        broken.Show();
+        var failed = broken.InstallAsync();
+        while (!failed.IsCompleted) Pump(50);
+        Assert.False(broken.Installed);
+        Assert.True(broken.IsVisible);
+        broken.Close();
+        // Chaque fenêtre a sa propre opacité.
+        vm.MiniOpacity = 0.5;
+        Pump();
+        Assert.Equal(128, Alpha(mini));
+        Assert.NotEqual(128, Alpha(window));
+        Assert.Equal(1, vm.Opacity);
+        var lyrics = new NowPlayingWindow(window, vm) { ShowActivated = false, WindowState = WindowState.Normal, Width = 800, Height = 500, Left = -3000, WindowStartupLocation = WindowStartupLocation.Manual };
+        vm.LyricsOpacity = 0.6;
+        lyrics.Show();
+        Pump();
+        Assert.Equal(153, Alpha(lyrics));
+        Assert.Equal(128, Alpha(mini));   // le mini-lecteur ne bouge pas quand on règle les paroles
+        lyrics.Close();
+        vm.MiniOpacity = 1; vm.LyricsOpacity = 1;
         mini.Close();
         Pump();
         Assert.True(window.IsVisible);

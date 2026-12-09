@@ -88,6 +88,7 @@
             <!-- Bibliothèque -->
             <DockPanel Grid.Column="1">
                 <DockPanel DockPanel.Dock="Top" Margin="12,12,12,6">
+                    <Button x:Name="GitHubButton" DockPanel.Dock="Right" Content="GitHub" Margin="10,0,0,0" Focusable="False" ToolTip="Page du projet sur GitHub"/>
                     <Button x:Name="AddFolderButton" DockPanel.Dock="Right" Content="+ Dossier" Margin="10,0,0,0" Focusable="False"/>
                     <ToggleButton x:Name="FilterButton" DockPanel.Dock="Right" Content="Filtres" Margin="10,0,0,0" Focusable="False" ToolTip="Parcourir par genre, artiste, album"/>
                     <Grid>

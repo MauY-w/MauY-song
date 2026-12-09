@@ -54,11 +54,11 @@ Vérifié par des tests automatiques : en sortie fichier, un 16 ou 24 bits resso
 ![Égaliseur](images/egaliseur.png)
 
 ### Au quotidien
-- **Mini-lecteur** (Ctrl+M) : une petite fenêtre toujours au premier plan.
+- **Mini-lecteur** (Ctrl+M) : une petite fenêtre toujours au premier plan, avec le temps cliquable, le volume (aussi à la molette) et une loupe pour chercher et lancer un titre.
 - **Discord** : ton statut affiche « Écoute … » avec le titre, l'artiste et la progression, comme avec Spotify. Se coupe dans les réglages.
 - **Mises à jour intégrées** : l'application détecte une nouvelle version et l'installe en un clic (Réglages → Chercher une mise à jour).
 - **Bouton GitHub** à côté de « + Dossier » pour ouvrir la page du projet.
-- **Transparence** réglable de 100 % à 30 % pour voir à travers l'application.
+- **Transparence** réglable de 100 % à 30 %, séparément pour l'application, le mini-lecteur et les paroles en plein écran.
 - Image de fond au choix, interface en **français ou en anglais**, touches multimédia.
 
 ![Mini-lecteur](images/mini.png)
@@ -77,7 +77,7 @@ Il faut **Windows 64 bits** et le [.NET 10 Desktop Runtime](https://dotnet.micro
 Compare l'empreinte SHA-256 du zip téléchargé avec celle-ci :
 
 ```
-2D6986AC80D932E081C61F1E39A6B68F8153199E351FCD4598649D923B49AD6F
+9D13D019C79BC5D10B0BE534642F1DC978F614F7A5A8029E7C66E6AEF2CA23F0
 ```
 
 ```powershell
@@ -100,6 +100,7 @@ Si la carte reste bloquée sur une fréquence, ferme le logiciel qui la tient.
   - **Mises à jour** : une requête anonyme vers GitHub au démarrage, pour savoir si une nouvelle version existe.
   - **Paroles en ligne** (lrclib.net) : désactivées par défaut.
   - **Discord** : le titre écouté est transmis au Discord ouvert sur ton PC, qui l'affiche sur ton profil.
+  - **Pochette sur Discord** : l'artiste et le titre sont envoyés à Deezer pour retrouver la pochette. Se coupe séparément.
 
 ## Limites actuelles
 

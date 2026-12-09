@@ -32,7 +32,7 @@ public class LanguageTests
                 .Where(a => a.Name.LocalName is "Content" or "ToolTip" or "Header" or "Text")
                 .Select(a => a.Value))
             // Pas les liaisons, ni les icônes (un seul caractère), ni le nom de l'application.
-            .Where(v => v.Length > 1 && !v.StartsWith('{') && v != "MauY-song" && v != "0:00");
+            .Where(v => v.Length > 1 && !v.StartsWith('{') && v != "MauY-song" && v != "0:00" && v != "GitHub");
         Assert.Empty(texts.Where(text => !L.Knows(text)));
     }
 

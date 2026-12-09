@@ -38,7 +38,7 @@ sealed class NowPlayingWindow : Window
     public NowPlayingWindow(Window owner, MainViewModel vm)
     {
         this.vm = vm;
-        Transparency.Follow(this, vm);
+        Transparency.Follow(this, vm, () => vm.LyricsOpacity, nameof(MainViewModel.LyricsOpacity));
         Owner = owner;
         Title = L.T("MauY-song — en cours");
         WindowStyle = WindowStyle.None;

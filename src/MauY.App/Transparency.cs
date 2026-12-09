@@ -43,7 +43,7 @@ static partial class Transparency
     };
 
     /// <summary>Applique le réglage maintenant et à chaque fois qu'il change.</summary>
-    public static void Follow(Window window, MainViewModel vm)
+    public static void Follow(Window window, MainViewModel vm, Func<double> level, string property)
     {
         void Apply()
         {
@@ -52,13 +52,13 @@ static partial class Transparency
             var style = GetWindowLongPtr(handle, ExStyle);
             if ((style & Layered) == 0)
             {
-                if (vm.Opacity >= 1) return;   // opaque : on ne touche pas à la fenêtre
+                if (level() >= 1) return;   // opaque : on ne touche pas à la fenêtre
                 SetWindowSubclass(handle, Marshal.GetFunctionPointerForDelegate(KeepLayered), 1, 0);
                 SetWindowLongPtr(handle, ExStyle, style | Layered);
             }
-            SetLayeredWindowAttributes(handle, 0, (byte)Math.Round(vm.Opacity * 255), UseAlpha);
+            SetLayeredWindowAttributes(handle, 0, (byte)Math.Round(level() * 255), UseAlpha);
         }
-        PropertyChangedEventHandler changed = (_, e) => { if (e.PropertyName == nameof(MainViewModel.Opacity)) Apply(); };
+        PropertyChangedEventHandler changed = (_, e) => { if (e.PropertyName == property) Apply(); };
         vm.PropertyChanged += changed;
         window.Closed += (_, _) => vm.PropertyChanged -= changed;
         window.SourceInitialized += (_, _) => Apply();
