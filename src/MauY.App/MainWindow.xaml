@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:MauY.App"
         Title="MauY-song" Width="1300" Height="780" MinWidth="900" MinHeight="620"
-        WindowStartupLocation="CenterScreen" Background="#101418" Foreground="#F2F2F2"
+        WindowStartupLocation="CenterScreen" Background="#151517" Foreground="#F2F2F2"
         AllowDrop="True" UseLayoutRounding="True">
     <Grid>
         <Image x:Name="Wallpaper" Stretch="UniformToFill"/>
@@ -16,7 +16,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Panneau de lecture -->
-            <Border Background="#B00B1A1F" Padding="18">
+            <Border Background="#C01C1C1E" Padding="18">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Bottom">
                         <TextBlock x:Name="TitleText" FontSize="24" FontWeight="Bold" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
@@ -24,7 +24,7 @@
                         <TextBlock x:Name="AlbumText" FontSize="13" TextAlignment="Center" TextTrimming="CharacterEllipsis" Opacity="0.85"/>
                         <TextBlock x:Name="TechText" FontSize="11" TextAlignment="Center" Opacity="0.65" Margin="0,2,0,6"/>
 
-                        <Slider x:Name="Seek" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" Focusable="False"/>
+                        <Slider x:Name="Seek" Style="{StaticResource Bar}" Minimum="0" Maximum="1"/>
                         <Grid>
                             <TextBlock x:Name="ElapsedText" Text="0:00" FontSize="11" Opacity="0.7"/>
                             <TextBlock x:Name="LengthText" Text="0:00" FontSize="11" Opacity="0.7" HorizontalAlignment="Right"/>
@@ -48,7 +48,7 @@
                         <DockPanel Margin="0,0,0,8">
                             <TextBlock Text="&#xE767;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="2,0,8,0"/>
                             <TextBlock x:Name="VolumeText" DockPanel.Dock="Right" Width="38" TextAlignment="Right" VerticalAlignment="Center" FontSize="11"/>
-                            <Slider x:Name="VolumeSlider" Minimum="0" Maximum="100" IsMoveToPointEnabled="True" Focusable="False" VerticalAlignment="Center"/>
+                            <Slider x:Name="VolumeSlider" Style="{StaticResource Bar}" Minimum="0" Maximum="100" VerticalAlignment="Center"/>
                         </DockPanel>
 
                         <ComboBox x:Name="DeviceBox" Focusable="False" Margin="0,0,0,8" HorizontalAlignment="Stretch"
@@ -64,17 +64,19 @@
                                              ToolTip="Les autres sons du PC restent audibles."/>
                             </UniformGrid>
                         </DockPanel>
-                        <Border x:Name="IntactBadge" CornerRadius="10" Padding="10,3" HorizontalAlignment="Center" Margin="0,6,0,0" Background="#30FFFFFF">
+                        <Border x:Name="IntactBadge" CornerRadius="10" Padding="10,3" HorizontalAlignment="Center" Margin="0,6,0,0" Background="#26FFFFFF">
                             <TextBlock x:Name="IntactText" FontSize="11" TextWrapping="Wrap" TextAlignment="Center"/>
                         </Border>
                     </StackPanel>
 
                     <Viewbox VerticalAlignment="Center" Margin="0,0,0,12">
-                        <Grid Width="284" Height="284">
-                            <Border Background="#22FFFFFF"/>
+                        <Grid Width="284" Height="284" Margin="14">
+                            <Grid.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="6" Direction="270" Opacity="0.55"/></Grid.Effect>
+                            <Grid.Clip><RectangleGeometry Rect="0,0,284,284" RadiusX="12" RadiusY="12"/></Grid.Clip>
+                            <Border Background="#2C2C2E"/>
                             <TextBlock Text="♪" FontSize="90" Opacity="0.3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             <Image x:Name="BigCover" Stretch="Uniform" local:CoverImage.Size="700" RenderOptions.BitmapScalingMode="HighQuality"/>
-                            <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6" Background="#B0000000" CornerRadius="8">
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6" Background="#B01C1C1E" CornerRadius="8">
                                 <StackPanel Orientation="Horizontal">
                                     <Button x:Name="MiniButton" Style="{StaticResource Icon}" Width="36" Margin="0" Content="&#xE8A7;" ToolTip="Mini-lecteur toujours au premier plan (Ctrl+M)"/>
                                     <Button x:Name="FullButton" Style="{StaticResource Icon}" Width="36" Margin="0" Content="&#xE740;" ToolTip="Plein écran et paroles (F11)"/>
@@ -114,14 +116,14 @@ annee:&gt;2020   note:&gt;=4   ecoutes:0</TextBlock>
                     <StackPanel x:Name="TabStrip" Orientation="Horizontal"/>
                 </ScrollViewer>
 
-                <Border DockPanel.Dock="Bottom" Background="#C0000000" Padding="12,4">
+                <Border DockPanel.Dock="Bottom" Background="#D01C1C1E" Padding="14,6">
                     <DockPanel>
                         <TextBlock x:Name="MessageText" DockPanel.Dock="Right" Foreground="#FFB4A0" FontSize="12" TextTrimming="CharacterEllipsis" MaxWidth="500"/>
                         <TextBlock x:Name="StatusText" FontSize="12" Opacity="0.85"/>
                     </DockPanel>
                 </Border>
 
-                <ListView x:Name="TrackList" Background="Transparent" BorderThickness="0" SelectionMode="Extended"
+                <ListView x:Name="TrackList" ItemContainerStyle="{StaticResource Row}" Background="Transparent" BorderThickness="0" SelectionMode="Extended"
                           HorizontalContentAlignment="Stretch"
                           VirtualizingPanel.IsVirtualizing="True"
                           VirtualizingPanel.IsVirtualizingWhenGrouping="True"
@@ -141,19 +143,19 @@ annee:&gt;2020   note:&gt;=4   ecoutes:0</TextBlock>
                                     <ColumnDefinition Width="74"/>
                                     <ColumnDefinition Width="60"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock x:Name="Mark" Text="▶" Visibility="Hidden" HorizontalAlignment="Right" Margin="0,0,10,0" Foreground="#4CD7C8"/>
+                                <TextBlock x:Name="Mark" Text="▶" Visibility="Hidden" HorizontalAlignment="Right" Margin="0,0,10,0" Foreground="#FA2D48"/>
                                 <TextBlock Grid.Column="1" Text="{Binding Artist}" TextTrimming="CharacterEllipsis" Opacity="0.8"/>
                                 <TextBlock Grid.Column="2" Text="{Binding Number}" Opacity="0.6" TextAlignment="Right" Margin="0,0,10,0"/>
                                 <TextBlock Grid.Column="3" x:Name="Song" Text="{Binding Track.Title}" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Grid.Column="4" Text="{Binding QueueLabel}" Foreground="#FFD166" FontWeight="Bold"/>
-                                <TextBlock Grid.Column="5" Text="{Binding Stars}" Foreground="#FFD166"/>
+                                <TextBlock Grid.Column="4" Text="{Binding QueueLabel}" Foreground="#FA2D48" FontWeight="Bold"/>
+                                <TextBlock Grid.Column="5" Text="{Binding Stars}" Foreground="#FFFFFF" Opacity="0.75"/>
                                 <TextBlock Grid.Column="6" Text="{Binding Length}" Opacity="0.8" TextAlignment="Right"/>
                             </Grid>
                             <DataTemplate.Triggers>
                                 <DataTrigger Binding="{Binding IsPlaying}" Value="True">
                                     <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
                                     <Setter TargetName="Song" Property="FontWeight" Value="Bold"/>
-                                    <Setter TargetName="Song" Property="Foreground" Value="#4CD7C8"/>
+                                    <Setter TargetName="Song" Property="Foreground" Value="#FA2D48"/>
                                 </DataTrigger>
                             </DataTemplate.Triggers>
                         </DataTemplate>
@@ -167,7 +169,7 @@ annee:&gt;2020   note:&gt;=4   ecoutes:0</TextBlock>
                                             <ControlTemplate TargetType="GroupItem">
                                                 <StackPanel>
                                                     <DockPanel Margin="14,14,14,6">
-                                                        <Border Width="56" Height="56" Background="#33FFFFFF" Margin="0,0,12,0">
+                                                        <Border Width="56" Height="56" Background="#33FFFFFF" Margin="0,0,14,0" CornerRadius="8">
                                                             <Image local:CoverImage.Path="{Binding Items[0].Track.Path}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
                                                         </Border>
                                                         <StackPanel VerticalAlignment="Center">
@@ -189,7 +191,7 @@ annee:&gt;2020   note:&gt;=4   ecoutes:0</TextBlock>
         </Grid>
 
         <!-- Premier lancement -->
-        <Grid x:Name="Welcome" Background="#EE101418" Visibility="Collapsed">
+        <Grid x:Name="Welcome" Background="#EE151517" Visibility="Collapsed">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <TextBlock Text="MauY-song" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center"/>
                 <TextBlock Text="Choisis le dossier où se trouve ta musique, ou glisse-le ici." Margin="0,10,0,24" Opacity="0.8" HorizontalAlignment="Center"/>

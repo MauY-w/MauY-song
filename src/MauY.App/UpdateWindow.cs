@@ -8,7 +8,7 @@ namespace MauY.App;
 /// <summary>Le panneau « mise à jour disponible », aux couleurs de MauY-song. Gère aussi le téléchargement.</summary>
 sealed class UpdateWindow : Window
 {
-    static readonly Color Teal = Color.FromRgb(0x4C, 0xD7, 0xC8);
+    static readonly Color Teal = Brand.Accent;
     static readonly FontFamily Icons = new("Segoe Fluent Icons, Segoe MDL2 Assets");
 
     readonly Func<Task<string?>> install;
@@ -29,7 +29,7 @@ sealed class UpdateWindow : Window
         WindowStyle = WindowStyle.None;
         ShowInTaskbar = false;
         Foreground = Brushes.White;
-        Background = new SolidColorBrush(Color.FromRgb(0x0B, 0x1A, 0x1F));
+        Background = Brand.Brush(Brand.Surface);
         if (owner is { IsVisible: true }) { Owner = owner; WindowStartupLocation = WindowStartupLocation.CenterOwner; }
         else WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
@@ -56,7 +56,7 @@ sealed class UpdateWindow : Window
         yes = new Button
         {
             Content = L.T("Installer"), MinWidth = 110, IsDefault = true, FontWeight = FontWeights.SemiBold,
-            Background = new SolidColorBrush(Teal), Foreground = new SolidColorBrush(Color.FromRgb(0x08, 0x16, 0x1A)),
+            Background = new SolidColorBrush(Teal), Foreground = Brushes.White,
         };
         no = new Button { Content = L.T("Plus tard"), MinWidth = 100, IsCancel = true, Margin = new Thickness(0, 0, 8, 0) };
         yes.Click += async (_, _) => await InstallAsync();
@@ -78,7 +78,7 @@ sealed class UpdateWindow : Window
         column.Children.Add(top);
         column.Children.Add(buttons);
 
-        Content = new Border { BorderBrush = new SolidColorBrush(Color.FromRgb(0x2C, 0x55, 0x5C)), BorderThickness = new Thickness(1), Child = column };
+        Content = new Border { BorderBrush = Brand.Brush(Brand.Line), BorderThickness = new Thickness(1), Child = column };
         MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed && e.OriginalSource is not Button) DragMove(); };
         Closing += (_, e) => { if (busy) e.Cancel = true; };   // pas de fermeture en plein téléchargement
     }

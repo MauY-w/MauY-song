@@ -23,17 +23,17 @@ sealed class MiniPlayerWindow : Window
         ResizeMode = ResizeMode.NoResize;
         Topmost = true;
         Foreground = Brushes.White;
-        Background = new SolidColorBrush(Color.FromRgb(0x0B, 0x1A, 0x1F));
+        Background = Brand.Brush(Brand.Surface);
         Left = SystemParameters.WorkArea.Right - Width - 16;
         Top = SystemParameters.WorkArea.Bottom - 150 - 16;
 
         var root = new DockPanel();
-        Content = new Border { BorderBrush = new SolidColorBrush(Color.FromRgb(0x2C, 0x55, 0x5C)), BorderThickness = new Thickness(1), Child = root };
+        Content = new Border { BorderBrush = Brand.Brush(Brand.Line), BorderThickness = new Thickness(1), Child = root };
 
         // ----- bas : temps écoulé, barre cliquable, durée -----
         var elapsed = new TextBlock { Text = "0:00", FontSize = 12, Opacity = 0.8, VerticalAlignment = VerticalAlignment.Center, MinWidth = 34 };
         var total = new TextBlock { Text = "0:00", FontSize = 12, Opacity = 0.8, VerticalAlignment = VerticalAlignment.Center, MinWidth = 34, TextAlignment = TextAlignment.Right };
-        var seek = new Slider { Minimum = 0, Maximum = 1, IsMoveToPointEnabled = true, Focusable = false, Margin = new Thickness(6, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center };
+        var seek = new Slider { Style = (Style)Application.Current.FindResource("Bar"), Minimum = 0, Maximum = 1, Margin = new Thickness(6, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center };
         var time = new DockPanel { Margin = new Thickness(10, 0, 10, 8) };
         DockPanel.SetDock(elapsed, Dock.Left);
         DockPanel.SetDock(total, Dock.Right);
@@ -113,7 +113,7 @@ sealed class MiniPlayerWindow : Window
         var play = IconButton("\uE768", L.T("Lecture / pause (Espace)"), vm.TogglePause);
         var loupe = IconButton("\uE721", L.T("Rechercher un titre"), () => ToggleSearch(search.Visibility != Visibility.Visible));
 
-        var volume = new Slider { Minimum = 0, Maximum = 100, Width = 90, Value = vm.Volume, IsMoveToPointEnabled = true, Focusable = false, VerticalAlignment = VerticalAlignment.Center };
+        var volume = new Slider { Style = (Style)Application.Current.FindResource("Bar"), Minimum = 0, Maximum = 100, Width = 90, Value = vm.Volume, VerticalAlignment = VerticalAlignment.Center };
         var speaker = new TextBlock { Text = "\uE767", FontFamily = Icons, FontSize = 16, Opacity = 0.85, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) };
         var level = new TextBlock { FontSize = 11, Opacity = 0.7, Width = 30, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 0, 0) };
         var syncing = false;

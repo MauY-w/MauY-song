@@ -4,6 +4,45 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml"/>
     </ResourceDictionary.MergedDictionaries>
+
+    <!-- Palette « Apple Music » : noirs neutres, blanc, un seul accent rouge-rose. -->
+    <Color x:Key="Accent">#FA2D48</Color>
+    <SolidColorBrush x:Key="AccentBrush" Color="#FA2D48"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#1C1C1E"/>
+    <SolidColorBrush x:Key="CardBrush" Color="#2C2C2E"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#3A3A3C"/>
+
+    <!-- Remplace l'accent de Windows : cases cochées, boutons principaux, sélection. -->
+    <Color x:Key="SystemAccentColor">#FA2D48</Color>
+    <Color x:Key="SystemAccentColorPrimary">#FA2D48</Color>
+    <Color x:Key="SystemAccentColorSecondary">#FA2D48</Color>
+    <Color x:Key="SystemAccentColorTertiary">#FA2D48</Color>
+    <Color x:Key="SystemAccentColorLight1">#FF5B70</Color>
+    <Color x:Key="SystemAccentColorLight2">#FF5B70</Color>
+    <Color x:Key="SystemAccentColorLight3">#FF8A98</Color>
+    <Color x:Key="SystemAccentColorDark1">#D81F3A</Color>
+    <Color x:Key="SystemAccentColorDark2">#B01830</Color>
+    <Color x:Key="SystemAccentColorDark3">#8A1226</Color>
+    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FA2D48"/>
+    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#E92842"/>
+    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#D81F3A"/>
+    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FF5B70"/>
+    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FF5B70"/>
+    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="White"/>
+
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#FA2D48"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#E92842"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#D81F3A"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#FA2D48"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="#E92842"/>
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" Color="#D81F3A"/>
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="White"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#FA2D48"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" Color="#E92842"/>
+    <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="#FA2D48"/>
+    <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#FA2D48"/>
+    <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#E92842"/>
+
     <Style x:Key="Icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
         <Setter Property="FontSize" Value="18"/>
@@ -14,5 +53,100 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Focusable" Value="False"/>
+    </Style>
+
+    <!-- Barres de temps et de volume : fines, blanches, avec une pastille qui n'apparaît qu'au survol. -->
+    <Style x:Key="BarFill" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Grid Background="Transparent">
+                        <Border Height="4" CornerRadius="2,0,0,2" Background="White" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="BarRest" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Background="Transparent"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="BarThumb" TargetType="Thumb">
+        <Setter Property="Width" Value="12"/>
+        <Setter Property="Height" Value="12"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Ellipse Fill="White"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Bar" TargetType="Slider">
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsMoveToPointEnabled" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid Background="Transparent">
+                        <Border Height="4" CornerRadius="2" Background="#40FFFFFF" VerticalAlignment="Center"/>
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource BarFill}"/>
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource BarRest}"/>
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb x:Name="Knob" Style="{StaticResource BarThumb}" Opacity="0"/>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Knob" Property="Opacity" Value="1"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Lignes de la liste : coins arrondis, survol discret, sélection dans la couleur de l'accent. -->
+    <Style x:Key="Row" TargetType="ListViewItem">
+        <Setter Property="Margin" Value="10,0"/>
+        <Setter Property="Padding" Value="0,7"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#F2F2F2"/>
+        <Setter Property="Focusable" Value="True"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <Border x:Name="Back" CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Back" Property="Background" Value="#1AFFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Back" Property="Background" Value="#CCFA2D48"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>

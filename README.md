@@ -77,7 +77,7 @@ Il faut **Windows 64 bits** et le [.NET 10 Desktop Runtime](https://dotnet.micro
 Compare l'empreinte SHA-256 du zip téléchargé avec celle-ci :
 
 ```
-9D13D019C79BC5D10B0BE534642F1DC978F614F7A5A8029E7C66E6AEF2CA23F0
+724C376A659CA0B1EBF15ED8B5A69EF733CCF9A7AABABEDEF569CB84F0ACA1C0
 ```
 
 ```powershell

@@ -66,6 +66,7 @@ sealed class NowPlayingWindow : Window
         title.Margin = new Thickness(0, 18, 0, 0);
         under.Children.Add(title);
         under.Children.Add(artist);
+        seek.Style = (Style)Application.Current.FindResource("Bar");
         seek.Margin = new Thickness(0, 14, 0, 4);
         under.Children.Add(seek);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };

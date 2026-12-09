@@ -8,7 +8,7 @@ namespace MauY.App;
 /// <summary>Les réglages, rangés en cartes : son, apparence, Discord et mises à jour, bibliothèque.</summary>
 sealed class SettingsWindow : Window
 {
-    static readonly Color Teal = Color.FromRgb(0x4C, 0xD7, 0xC8);
+    static readonly Color Teal = Brand.Accent;
     static readonly FontFamily Icons = new("Segoe Fluent Icons, Segoe MDL2 Assets");
 
     readonly StackPanel page = new() { Margin = new Thickness(22, 18, 22, 10) };
@@ -22,7 +22,7 @@ sealed class SettingsWindow : Window
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Foreground = Brushes.White;
-        Background = new SolidColorBrush(Color.FromRgb(0x0B, 0x1A, 0x1F));
+        Background = Brand.Brush(Brand.Surface);
         Content = new ScrollViewer { Content = page, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
 
         page.Children.Add(new TextBlock { Text = L.T("Réglages"), FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 14) });
@@ -50,8 +50,8 @@ sealed class SettingsWindow : Window
         inside.Children.Add(header);
         page.Children.Add(new Border
         {
-            Background = new SolidColorBrush(Color.FromRgb(0x12, 0x26, 0x2C)),
-            BorderBrush = new SolidColorBrush(Color.FromRgb(0x24, 0x44, 0x4B)), BorderThickness = new Thickness(1),
+            Background = Brand.Brush(Brand.Card),
+            BorderBrush = Brand.Brush(Brand.Line), BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(10), Padding = new Thickness(16, 14, 16, 14), Margin = new Thickness(0, 0, 0, 12),
             Child = inside,
         });
@@ -72,7 +72,7 @@ sealed class SettingsWindow : Window
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(56) });
         var name = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
-        var slider = new Slider { Minimum = min, Maximum = max, Value = value, VerticalAlignment = VerticalAlignment.Center, IsMoveToPointEnabled = true };
+        var slider = new Slider { Style = (Style)Application.Current.FindResource("Bar"), Minimum = min, Maximum = max, Value = value, VerticalAlignment = VerticalAlignment.Center };
         var number = new TextBlock { Text = show(value), TextAlignment = TextAlignment.Right, Opacity = 0.8, VerticalAlignment = VerticalAlignment.Center };
         slider.ValueChanged += (_, e) => { set(e.NewValue); number.Text = show(e.NewValue); };
         Grid.SetColumn(slider, 1);
