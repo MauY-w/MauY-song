@@ -1,0 +1,11 @@
+bin/
+obj/
+native/
+publish/
+.superpowers/
+UI.png
+/fondapp.png
+*.fcl
+/MauY.ico
+TestResults/
+release/

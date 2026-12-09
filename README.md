@@ -15,7 +15,7 @@
 
 MauY-song lit toute ta musique locale (FLAC, MP3, WAV, AAC, Opus, DSD…) et l'envoie à ta carte son sans y toucher : sortie WASAPI **exclusive**, lecture **sans coupure** entre les titres, rééchantillonneur SoX quand il est inévitable. Autour, une bibliothèque rapide, des listes qui se remplissent toutes seules, l'édition des tags, un convertisseur, des paroles synchronisées et un mini-lecteur.
 
-Tout se passe sur ton ordinateur. Aucune donnée n'est envoyée nulle part, sauf si tu coches toi-même la recherche de paroles en ligne.
+Tout se passe sur ton ordinateur. Les seules connexions sont facultatives et réglables : la recherche de mises à jour, la recherche de paroles en ligne (désactivée par défaut) et l'affichage sur Discord.
 
 ## Fonctionnalités
 
@@ -55,6 +55,9 @@ Vérifié par des tests automatiques : en sortie fichier, un 16 ou 24 bits resso
 
 ### Au quotidien
 - **Mini-lecteur** (Ctrl+M) : une petite fenêtre toujours au premier plan.
+- **Discord** : ton statut affiche « Écoute … » avec le titre, l'artiste et la progression, comme avec Spotify. Se coupe dans les réglages.
+- **Mises à jour intégrées** : l'application détecte une nouvelle version et l'installe en un clic (Réglages → Chercher une mise à jour).
+- **Bouton GitHub** à côté de « + Dossier » pour ouvrir la page du projet.
 - **Transparence** réglable de 100 % à 30 % pour voir à travers l'application.
 - Image de fond au choix, interface en **français ou en anglais**, touches multimédia.
 
@@ -74,7 +77,7 @@ Il faut **Windows 64 bits** et le [.NET 10 Desktop Runtime](https://dotnet.micro
 Compare l'empreinte SHA-256 du zip téléchargé avec celle-ci :
 
 ```
-C4A1C839961175338BDCADF7EF79BE0D45E44E223B065238D273E7BABB0FD296
+2D6986AC80D932E081C61F1E39A6B68F8153199E351FCD4598649D923B49AD6F
 ```
 
 ```powershell
@@ -93,7 +96,10 @@ Si la carte reste bloquée sur une fréquence, ferme le logiciel qui la tient.
 
 - Tout est calculé sur ton PC ; la bibliothèque et les réglages restent dans `%APPDATA%\MauY-song`.
 - Le lecteur ne modifie ni ne supprime jamais tes fichiers audio, sauf les tags, quand tu cliques sur « Enregistrer ».
-- Aucune télémétrie, aucun compte. La seule connexion possible est la recherche de paroles, si tu l'actives.
+- Aucune télémétrie, aucun compte. Trois connexions possibles, toutes désactivables dans les réglages :
+  - **Mises à jour** : une requête anonyme vers GitHub au démarrage, pour savoir si une nouvelle version existe.
+  - **Paroles en ligne** (lrclib.net) : désactivées par défaut.
+  - **Discord** : le titre écouté est transmis au Discord ouvert sur ton PC, qui l'affiche sur ton profil.
 
 ## Limites actuelles
 
